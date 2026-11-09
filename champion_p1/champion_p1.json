@@ -1,0 +1,897 @@
+{
+ "meta": {
+  "modelo": "Scorecard de originacion SolCredit - champion del Proyecto 1",
+  "notebook": "D2_Scorecard_SolCredit_V5 - Entregable",
+  "exportado": "2026-11-08",
+  "archivo_datos": "solcredit_train_2019Q1_2023Q4.csv",
+  "md5_datos": "9b1e72ec775229483f4a03e184cecd24",
+  "versiones": {
+   "python": "3.12.10",
+   "numpy": "2.5.2",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "scipy": "1.18.0"
+  }
+ },
+ "politica": {
+  "target": "default_12m",
+  "banned": [
+   "internal_grade",
+   "annual_rate"
+  ],
+  "leakage": [
+   "monthly_payment_mxn"
+  ],
+  "outcomes": [
+   "months_to_default",
+   "ead_at_default_mxn",
+   "lgd_realized"
+  ],
+  "excluidas_con_razon": {
+   "internal_grade": "Prohibida por politica: salida del modelo vigente (circular).",
+   "annual_rate": "Prohibida por politica: pricing derivado del grade.",
+   "monthly_payment_mxn": "Leakage: anualidad calculada con annual_rate.",
+   "thin_file": "Redundante: es la misma informacion que el bin 'thin file' de bureau_score.",
+   "months_to_default": "Outcome: solo existe despues del default.",
+   "ead_at_default_mxn": "Outcome: solo existe despues del default.",
+   "lgd_realized": "Outcome: solo existe despues del default."
+  }
+ },
+ "particion": {
+  "semilla": 42,
+  "anios_dev": [
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "anio_oot": 2023,
+  "pct_holdout": 0.3,
+  "vintages_pandemia": [
+   "2020Q2",
+   "2020Q3",
+   "2020Q4",
+   "2021Q1"
+  ]
+ },
+ "escala": {
+  "pdo": 20,
+  "score_base": 600,
+  "odds_base": 30,
+  "factor": 28.85390081777927,
+  "offset": 501.8621880878296
+ },
+ "variables": [
+  "bureau_score",
+  "utilization_ratio",
+  "debt_to_income",
+  "monthly_income_mxn",
+  "product",
+  "age",
+  "employment_type"
+ ],
+ "bin_sin_historial": "sin historial",
+ "bins": {
+  "bureau_score": {
+   "tipo": "num",
+   "cortes": [
+    580.0,
+    620.0,
+    655.0,
+    685.0,
+    705.0,
+    735.0
+   ],
+   "etiquetas": [
+    "< 580",
+    "580 a < 620",
+    "620 a < 655",
+    "655 a < 685",
+    "685 a < 705",
+    "705 a < 735",
+    ">= 735"
+   ],
+   "direccion": "baja",
+   "direccion_negocio": "baja",
+   "missing": "thin file",
+   "solo_historial": false,
+   "woe": {
+    "< 580": -1.138059,
+    "580 a < 620": -0.441901,
+    "620 a < 655": 0.225074,
+    "655 a < 685": 0.561985,
+    "685 a < 705": 0.944701,
+    "705 a < 735": 1.548195,
+    ">= 735": 2.085891,
+    "thin file": -0.83059
+   }
+  },
+  "utilization_ratio": {
+   "tipo": "num",
+   "cortes": [
+    0.2,
+    0.35000000000000003,
+    0.5,
+    0.6000000000000001,
+    0.75
+   ],
+   "etiquetas": [
+    "< 0.20",
+    "0.20 a < 0.35",
+    "0.35 a < 0.50",
+    "0.50 a < 0.60",
+    "0.60 a < 0.75",
+    ">= 0.75"
+   ],
+   "direccion": "sube",
+   "direccion_negocio": "sube",
+   "missing": null,
+   "solo_historial": false,
+   "woe": {
+    "< 0.20": 0.900356,
+    "0.20 a < 0.35": 0.273761,
+    "0.35 a < 0.50": 0.079595,
+    "0.50 a < 0.60": -0.062311,
+    "0.60 a < 0.75": -0.309343,
+    ">= 0.75": -0.782391
+   }
+  },
+  "debt_to_income": {
+   "tipo": "num",
+   "cortes": [
+    0.15000000000000002,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.45,
+    0.55
+   ],
+   "etiquetas": [
+    "< 0.15",
+    "0.15 a < 0.20",
+    "0.20 a < 0.30",
+    "0.30 a < 0.40",
+    "0.40 a < 0.45",
+    "0.45 a < 0.55",
+    ">= 0.55"
+   ],
+   "direccion": "sube",
+   "direccion_negocio": "sube",
+   "missing": null,
+   "solo_historial": false,
+   "woe": {
+    "< 0.15": 0.585155,
+    "0.15 a < 0.20": 0.471531,
+    "0.20 a < 0.30": 0.285599,
+    "0.30 a < 0.40": 0.011773,
+    "0.40 a < 0.45": -0.102933,
+    "0.45 a < 0.55": -0.335116,
+    ">= 0.55": -0.491437
+   }
+  },
+  "monthly_income_mxn": {
+   "tipo": "num",
+   "cortes": [
+    8000.0,
+    11000.0,
+    17000.0,
+    33000.0
+   ],
+   "etiquetas": [
+    "< 8,000",
+    "8,000 a < 11,000",
+    "11,000 a < 17,000",
+    "17,000 a < 33,000",
+    ">= 33,000"
+   ],
+   "direccion": "baja",
+   "direccion_negocio": "baja",
+   "missing": "no documentado",
+   "solo_historial": false,
+   "woe": {
+    "< 8,000": -0.393754,
+    "8,000 a < 11,000": -0.123407,
+    "11,000 a < 17,000": 0.037915,
+    "17,000 a < 33,000": 0.239535,
+    ">= 33,000": 0.488488,
+    "no documentado": -0.419997
+   }
+  },
+  "product": {
+   "tipo": "cat",
+   "mapa": {
+    "personal": "personal",
+    "auto": "auto|payroll",
+    "payroll": "auto|payroll"
+   },
+   "woe": {
+    "personal": -0.200156,
+    "auto|payroll": 0.291333
+   }
+  },
+  "age": {
+   "tipo": "num",
+   "cortes": [
+    24.0,
+    29.0,
+    34.0,
+    49.0,
+    56.0
+   ],
+   "etiquetas": [
+    "< 24",
+    "24 a < 29",
+    "29 a < 34",
+    "34 a < 49",
+    "49 a < 56",
+    ">= 56"
+   ],
+   "direccion": "baja",
+   "direccion_negocio": "baja",
+   "missing": null,
+   "solo_historial": false,
+   "woe": {
+    "< 24": -0.340806,
+    "24 a < 29": -0.170088,
+    "29 a < 34": -0.061001,
+    "34 a < 49": 0.048779,
+    "49 a < 56": 0.236076,
+    ">= 56": 0.344711
+   }
+  },
+  "employment_type": {
+   "tipo": "cat",
+   "mapa": {
+    "informal": "informal",
+    "employed": "employed",
+    "self_employed": "self_employed"
+   },
+   "woe": {
+    "informal": -0.254627,
+    "self_employed": -0.118529,
+    "employed": 0.116556
+   }
+  }
+ },
+ "logit": {
+  "intercepto": -2.1738473331513295,
+  "coeficientes": {
+   "bureau_score": -0.9574636968324448,
+   "utilization_ratio": -0.4542552016084239,
+   "debt_to_income": -0.944659525863172,
+   "monthly_income_mxn": -0.8378431693047197,
+   "product": -1.0600344243067974,
+   "age": -1.1136650501777778,
+   "employment_type": -0.824813231263682
+  },
+  "params": {
+   "C": 1000000.0,
+   "max_iter": 3000,
+   "solver": "newton-cholesky"
+  }
+ },
+ "tabla_puntos": [
+  {
+   "variable": "bureau_score",
+   "bin": "< 580",
+   "woe": -1.138059,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 49.214508061078675,
+   "puntos": 49
+  },
+  {
+   "variable": "bureau_score",
+   "bin": "580 a < 620",
+   "woe": -0.441901,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 68.44696058930003,
+   "puntos": 68
+  },
+  {
+   "variable": "bureau_score",
+   "bin": "620 a < 655",
+   "woe": 0.225074,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 86.87318714276984,
+   "puntos": 87
+  },
+  {
+   "variable": "bureau_score",
+   "bin": "655 a < 685",
+   "woe": 0.561985,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 96.18087995637765,
+   "puntos": 96
+  },
+  {
+   "variable": "bureau_score",
+   "bin": "685 a < 705",
+   "woe": 0.944701,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 106.75400746736045,
+   "puntos": 107
+  },
+  {
+   "variable": "bureau_score",
+   "bin": "705 a < 735",
+   "woe": 1.548195,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 123.42647220390936,
+   "puntos": 123
+  },
+  {
+   "variable": "bureau_score",
+   "bin": ">= 735",
+   "woe": 2.085891,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 138.28116437812054,
+   "puntos": 138
+  },
+  {
+   "variable": "bureau_score",
+   "bin": "thin file",
+   "woe": -0.83059,
+   "coef": -0.9574636968324448,
+   "puntos_exactos": 57.70881962023577,
+   "puntos": 58
+  },
+  {
+   "variable": "utilization_ratio",
+   "bin": "< 0.20",
+   "woe": 0.900356,
+   "coef": -0.4542552016084239,
+   "puntos_exactos": 92.4561633886569,
+   "puntos": 92
+  },
+  {
+   "variable": "utilization_ratio",
+   "bin": "0.20 a < 0.35",
+   "woe": 0.273761,
+   "coef": -0.4542552016084239,
+   "puntos_exactos": 84.24336108534538,
+   "puntos": 84
+  },
+  {
+   "variable": "utilization_ratio",
+   "bin": "0.35 a < 0.50",
+   "woe": 0.079595,
+   "coef": -0.4542552016084239,
+   "puntos_exactos": 81.69842061817793,
+   "puntos": 82
+  },
+  {
+   "variable": "utilization_ratio",
+   "bin": "0.50 a < 0.60",
+   "woe": -0.062311,
+   "coef": -0.4542552016084239,
+   "puntos_exactos": 79.83845377571394,
+   "puntos": 80
+  },
+  {
+   "variable": "utilization_ratio",
+   "bin": "0.60 a < 0.75",
+   "woe": -0.309343,
+   "coef": -0.4542552016084239,
+   "puntos_exactos": 76.60059682091594,
+   "puntos": 77
+  },
+  {
+   "variable": "utilization_ratio",
+   "bin": ">= 0.75",
+   "woe": -0.782391,
+   "coef": -0.4542552016084239,
+   "puntos_exactos": 70.40034034906904,
+   "puntos": 70
+  },
+  {
+   "variable": "debt_to_income",
+   "bin": "< 0.15",
+   "woe": 0.585155,
+   "coef": -0.944659525863172,
+   "puntos_exactos": 96.6048017324199,
+   "puntos": 97
+  },
+  {
+   "variable": "debt_to_income",
+   "bin": "0.15 a < 0.20",
+   "woe": 0.471531,
+   "coef": -0.944659525863172,
+   "puntos_exactos": 93.50773960832765,
+   "puntos": 94
+  },
+  {
+   "variable": "debt_to_income",
+   "bin": "0.20 a < 0.30",
+   "woe": 0.285599,
+   "coef": -0.944659525863172,
+   "puntos_exactos": 88.43977021051802,
+   "puntos": 88
+  },
+  {
+   "variable": "debt_to_income",
+   "bin": "0.30 a < 0.40",
+   "woe": 0.011773,
+   "coef": -0.944659525863172,
+   "puntos_exactos": 80.97606418721585,
+   "puntos": 81
+  },
+  {
+   "variable": "debt_to_income",
+   "bin": "0.40 a < 0.45",
+   "woe": -0.102933,
+   "coef": -0.944659525863172,
+   "puntos_exactos": 77.84950986765199,
+   "puntos": 78
+  },
+  {
+   "variable": "debt_to_income",
+   "bin": "0.45 a < 0.55",
+   "woe": -0.335116,
+   "coef": -0.944659525863172,
+   "puntos_exactos": 71.52087177043562,
+   "puntos": 72
+  },
+  {
+   "variable": "debt_to_income",
+   "bin": ">= 0.55",
+   "woe": -0.491437,
+   "coef": -0.944659525863172,
+   "puntos_exactos": 67.26001272392938,
+   "puntos": 67
+  },
+  {
+   "variable": "monthly_income_mxn",
+   "bin": "< 8,000",
+   "woe": -0.393754,
+   "coef": -0.8378431693047197,
+   "puntos_exactos": 71.13614604432139,
+   "puntos": 71
+  },
+  {
+   "variable": "monthly_income_mxn",
+   "bin": "8,000 a < 11,000",
+   "woe": -0.123407,
+   "coef": -0.8378431693047197,
+   "puntos_exactos": 77.67179658564056,
+   "puntos": 78
+  },
+  {
+   "variable": "monthly_income_mxn",
+   "bin": "11,000 a < 17,000",
+   "woe": 0.037915,
+   "coef": -0.8378431693047197,
+   "puntos_exactos": 81.57176298669805,
+   "puntos": 82
+  },
+  {
+   "variable": "monthly_income_mxn",
+   "bin": "17,000 a < 33,000",
+   "woe": 0.239535,
+   "coef": -0.8378431693047197,
+   "puntos_exactos": 86.44593529909942,
+   "puntos": 86
+  },
+  {
+   "variable": "monthly_income_mxn",
+   "bin": ">= 33,000",
+   "woe": 0.488488,
+   "coef": -0.8378431693047197,
+   "puntos_exactos": 92.46438495533022,
+   "puntos": 92
+  },
+  {
+   "variable": "monthly_income_mxn",
+   "bin": "no documentado",
+   "woe": -0.419997,
+   "coef": -0.8378431693047197,
+   "puntos_exactos": 70.50172037229308,
+   "puntos": 71
+  },
+  {
+   "variable": "product",
+   "bin": "personal",
+   "woe": -0.200156,
+   "coef": -1.0600344243067974,
+   "puntos_exactos": 74.53316914004407,
+   "puntos": 75
+  },
+  {
+   "variable": "product",
+   "bin": "auto|payroll",
+   "woe": 0.291333,
+   "coef": -1.0600344243067974,
+   "puntos_exactos": 89.5659146746143,
+   "puntos": 90
+  },
+  {
+   "variable": "product",
+   "bin": "nivel no visto",
+   "woe": 0.0,
+   "coef": -1.0600344243067974,
+   "puntos_exactos": 80.6551662045103,
+   "puntos": 81
+  },
+  {
+   "variable": "age",
+   "bin": "< 24",
+   "woe": -0.340806,
+   "coef": -1.1136650501777778,
+   "puntos_exactos": 69.70384903160392,
+   "puntos": 70
+  },
+  {
+   "variable": "age",
+   "bin": "24 a < 29",
+   "woe": -0.170088,
+   "coef": -1.1136650501777778,
+   "puntos_exactos": 75.18962969604125,
+   "puntos": 75
+  },
+  {
+   "variable": "age",
+   "bin": "29 a < 34",
+   "woe": -0.061001,
+   "coef": -1.1136650501777778,
+   "puntos_exactos": 78.69498563590392,
+   "puntos": 79
+  },
+  {
+   "variable": "age",
+   "bin": "34 a < 49",
+   "woe": 0.048779,
+   "coef": -1.1136650501777778,
+   "puntos_exactos": 82.22261014733172,
+   "puntos": 82
+  },
+  {
+   "variable": "age",
+   "bin": "49 a < 56",
+   "woe": 0.236076,
+   "coef": -1.1136650501777778,
+   "puntos_exactos": 88.24113344954424,
+   "puntos": 88
+  },
+  {
+   "variable": "age",
+   "bin": ">= 56",
+   "woe": 0.344711,
+   "coef": -1.1136650501777778,
+   "puntos_exactos": 91.73196501083918,
+   "puntos": 92
+  },
+  {
+   "variable": "employment_type",
+   "bin": "informal",
+   "woe": -0.254627,
+   "coef": -0.824813231263682,
+   "puntos_exactos": 74.59527807318103,
+   "puntos": 75
+  },
+  {
+   "variable": "employment_type",
+   "bin": "self_employed",
+   "woe": -0.118529,
+   "coef": -0.824813231263682,
+   "puntos_exactos": 77.83428514979761,
+   "puntos": 78
+  },
+  {
+   "variable": "employment_type",
+   "bin": "employed",
+   "woe": 0.116556,
+   "coef": -0.824813231263682,
+   "puntos_exactos": 83.42909167602436,
+   "puntos": 83
+  },
+  {
+   "variable": "employment_type",
+   "bin": "nivel no visto",
+   "woe": 0.0,
+   "coef": -0.824813231263682,
+   "puntos_exactos": 80.6551662045103,
+   "puntos": 81
+  }
+ ],
+ "excluir_de_razones": [
+  "age"
+ ],
+ "decision": {
+  "cutoff_recomendado": 530,
+  "cutoff_alternativo": 515,
+  "cutoff_70": 560,
+  "cutoff_anio_normal": 510,
+  "cortes_grado": [
+   530,
+   550,
+   570,
+   590,
+   610,
+   630
+  ],
+  "grados": [
+   "R",
+   "F",
+   "E",
+   "D",
+   "C",
+   "B",
+   "A"
+  ]
+ },
+ "economia": {
+  "horizonte_meses": 12,
+  "costo_fondeo": 0.1,
+  "lgd_producto": {
+   "auto": 0.42978237410071946,
+   "payroll": 0.5454467592592592,
+   "personal": 0.6851265957446808
+  },
+  "factor_ead_producto": {
+   "auto": 0.7569754351908298,
+   "payroll": 0.7485167937055324,
+   "personal": 0.7463794885207369
+  },
+  "mult_estres_pandemia": 1.4802967701808167,
+  "severidad": [
+   {
+    "product": "auto",
+    "n_bads": 556,
+    "lgd": 0.42978237410071946,
+    "factor_ead": 0.7569754351908298,
+    "lgd_oot": 0.41372277227722776,
+    "factor_ead_oot": 0.7495445843417573,
+    "perdida_pct_monto": 0.3253346996722401
+   },
+   {
+    "product": "payroll",
+    "n_bads": 432,
+    "lgd": 0.5454467592592592,
+    "factor_ead": 0.7485167937055324,
+    "lgd_oot": 0.5624508670520232,
+    "factor_ead_oot": 0.7476548028872075,
+    "perdida_pct_monto": 0.40827605937781414
+   },
+   {
+    "product": "personal",
+    "n_bads": 1880,
+    "lgd": 0.6851265957446808,
+    "factor_ead": 0.7463794885207369,
+    "lgd_oot": 0.6788890469416785,
+    "factor_ead_oot": 0.7529841848668106,
+    "perdida_pct_monto": 0.5113644381038686
+   }
+  ],
+  "lgd_pandemia": [
+   {
+    "product": "auto",
+    "lgd_resto": 0.4266044776119403,
+    "lgd_pandemia": 0.43807792207792207
+   },
+   {
+    "product": "payroll",
+    "lgd_resto": 0.5356151419558359,
+    "lgd_pandemia": 0.5725478260869565
+   },
+   {
+    "product": "personal",
+    "lgd_resto": 0.6863887673231218,
+    "lgd_pandemia": 0.6817269155206287
+   }
+  ],
+  "estres_por_banda": [
+   {
+    "banda": "[0, 520)",
+    "dr_resto": 0.4003690036900369,
+    "dr_pandemia": 0.5080645161290323,
+    "multiplicador": 1.268990634755463,
+    "suma_pp": 10.769551243899533
+   },
+   {
+    "banda": "[520, 540)",
+    "dr_resto": 0.2640099626400996,
+    "dr_pandemia": 0.3333333333333333,
+    "multiplicador": 1.2625786163522013,
+    "suma_pp": 6.932337069323369
+   },
+   {
+    "banda": "[540, 560)",
+    "dr_resto": 0.14581791265729088,
+    "dr_pandemia": 0.21460506706408347,
+    "multiplicador": 1.4717332264140954,
+    "suma_pp": 6.878715440679259
+   },
+   {
+    "banda": "[560, 580)",
+    "dr_resto": 0.07808896210873147,
+    "dr_pandemia": 0.1223203026481715,
+    "multiplicador": 1.566422441085234,
+    "suma_pp": 4.423134053944003
+   },
+   {
+    "banda": "[580, 600)",
+    "dr_resto": 0.04048582995951417,
+    "dr_pandemia": 0.08179419525065963,
+    "multiplicador": 2.020316622691293,
+    "suma_pp": 4.130836529114546
+   },
+   {
+    "banda": "[600, 620)",
+    "dr_resto": 0.023048928427011728,
+    "dr_pandemia": 0.035650623885918005,
+    "multiplicador": 1.5467367170153548,
+    "suma_pp": 1.2601695458906277
+   },
+   {
+    "banda": "[620, 999)",
+    "dr_resto": 0.006361323155216285,
+    "dr_pandemia": 0.023450586264656615,
+    "multiplicador": 3.6864321608040203,
+    "suma_pp": 1.7089263109440331
+   }
+  ],
+  "omitido": [
+   "costos operativos (originacion, servicio, cobranza)",
+   "costo de capital"
+  ]
+ },
+ "referencias": {
+  "metricas": [
+   {
+    "muestra": "train",
+    "n": 19616,
+    "bads": 2008,
+    "auc": 0.7848746427284954,
+    "auc_ic95": "0.775 - 0.795",
+    "gini": 0.5697492854569908,
+    "ks": 0.43181748245545754,
+    "ks_ic95": "0.416 - 0.453",
+    "score_ks": 568.0
+   },
+   {
+    "muestra": "holdout",
+    "n": 8408,
+    "bads": 860,
+    "auc": 0.7672322716012867,
+    "auc_ic95": "0.752 - 0.784",
+    "gini": 0.5344645432025734,
+    "ks": 0.41372364156221886,
+    "ks_ic95": "0.382 - 0.445",
+    "score_ks": 566.0
+   },
+   {
+    "muestra": "oot",
+    "n": 9400,
+    "bads": 1078,
+    "auc": 0.7668460646367742,
+    "auc_ic95": "0.754 - 0.781",
+    "gini": 0.5336921292735484,
+    "ks": 0.39575031690594564,
+    "ks_ic95": "0.374 - 0.426",
+    "score_ks": 564.0
+   }
+  ],
+  "calibracion": [
+   {
+    "muestra": "holdout",
+    "pd_promedio": 0.10176625693335452,
+    "dr_observada": 0.10228353948620361,
+    "dif_global_pp": 0.051728255284909375,
+    "brier": 0.08244306026080307,
+    "hl": 16.27929899327527,
+    "p_hl": 0.09191142346220296,
+    "deciles_descalibrados": 0
+   },
+   {
+    "muestra": "oot",
+    "pd_promedio": 0.12180342652976318,
+    "dr_observada": 0.11468085106382979,
+    "dif_global_pp": -0.7122575465933395,
+    "brier": 0.09084305333253823,
+    "hl": 12.218446240685289,
+    "p_hl": 0.270702749875636,
+    "deciles_descalibrados": 1
+   }
+  ],
+  "psi_score": [
+   {
+    "comparacion": "holdout",
+    "n": 8408,
+    "score_mediano": 579.0,
+    "psi": 0.002552782968578565,
+    "lectura": "estable"
+   },
+   {
+    "comparacion": "oot (2023)",
+    "n": 9400,
+    "score_mediano": 570.0,
+    "psi": 0.04997247672880889,
+    "lectura": "estable"
+   }
+  ],
+  "psi_variables_oot2023": {
+   "bureau_score": 0.06923976362303243,
+   "utilization_ratio": 0.00763076613917571,
+   "age": 0.0005129138449236232,
+   "monthly_income_mxn": 0.0004890885478536788,
+   "debt_to_income": 0.0002592613658232139,
+   "employment_type": 7.095407134456963e-05,
+   "product": 3.554267477341607e-06
+  },
+  "benchmark_internal_grade": [
+   {
+    "muestra": "holdout",
+    "auc_scorecard": 0.7672322716012867,
+    "auc_internal_grade": 0.693232459545729,
+    "gini_scorecard": 0.5344645432025734,
+    "gini_internal_grade": 0.38646491909145797
+   },
+   {
+    "muestra": "oot",
+    "auc_scorecard": 0.7668460646367742,
+    "auc_internal_grade": 0.6801414116147869,
+    "gini_scorecard": 0.5336921292735484,
+    "gini_internal_grade": 0.36028282322957383
+   }
+  ],
+  "cutoffs": [
+   {
+    "cutoff_nombre": "recomendado",
+    "muestra": "holdout",
+    "cutoff": 530,
+    "tasa_aprobacion": 0.9232873453853473,
+    "bad_rate_aprobados": 0.0811541929666366,
+    "utilidad_por_1000_solicitudes": 13548773.70465461,
+    "utilidad_estres_por_1000_solicitudes": 11459803.261407584
+   },
+   {
+    "cutoff_nombre": "recomendado",
+    "muestra": "oot",
+    "cutoff": 530,
+    "tasa_aprobacion": 0.8953191489361703,
+    "bad_rate_aprobados": 0.08733365019011406,
+    "utilidad_por_1000_solicitudes": 14306319.454373367,
+    "utilidad_estres_por_1000_solicitudes": 11231839.636204557
+   },
+   {
+    "cutoff_nombre": "alternativa",
+    "muestra": "holdout",
+    "cutoff": 515,
+    "tasa_aprobacion": 0.9785918173168411,
+    "bad_rate_aprobados": 0.095770539620807,
+    "utilidad_por_1000_solicitudes": 13962568.717617895,
+    "utilidad_estres_por_1000_solicitudes": 11249289.553505074
+   },
+   {
+    "cutoff_nombre": "alternativa",
+    "muestra": "oot",
+    "cutoff": 515,
+    "tasa_aprobacion": 0.9744680851063829,
+    "bad_rate_aprobados": 0.1064410480349345,
+    "utilidad_por_1000_solicitudes": 14859324.572571663,
+    "utilidad_estres_por_1000_solicitudes": 10978263.534645377
+   },
+   {
+    "cutoff_nombre": "referencia 70%",
+    "muestra": "holdout",
+    "cutoff": 560,
+    "tasa_aprobacion": 0.6999286393910561,
+    "bad_rate_aprobados": 0.05046728971962617,
+    "utilidad_por_1000_solicitudes": 10382758.716880761,
+    "utilidad_estres_por_1000_solicitudes": 9555257.22564637
+   },
+   {
+    "cutoff_nombre": "referencia 70%",
+    "muestra": "oot",
+    "cutoff": 560,
+    "tasa_aprobacion": 0.6152127659574468,
+    "bad_rate_aprobados": 0.049974061905585336,
+    "utilidad_por_1000_solicitudes": 9752494.542752355,
+    "utilidad_estres_por_1000_solicitudes": 8771278.943787687
+   }
+  ]
+ },
+ "pendientes_p2": [
+  "El holdout se uso como filtro de seleccion (2.5 y 2.8): sus metricas son optimistas; la prueba limpia del champion es el OOT 2024Q1-2025Q2, evaluado una sola vez.",
+  "La economia del cutoff omite opex y capital: recalcular la curva con opex por credito y costo de capital = K (Vasicek, Parte A) x EAD x hurdle."
+ ]
+}

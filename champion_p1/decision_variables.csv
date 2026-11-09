@@ -1,0 +1,24 @@
+variable,bins,iv_train,iv_holdout,auc_holdout,monotona_train,monotona_holdout,cv,decision,razon
+bureau_score,8.0,0.8875089020996713,0.7901922108775775,0.7330394775760714,True,True,0.15371451312145482,candidata,"IV confirmado, monotona y estable"
+utilization_ratio,6.0,0.20313079889866853,0.14644271319733476,0.605457013100652,True,True,0.1628993806814575,candidata,"IV confirmado, monotona y estable"
+debt_to_income,7.0,0.11224717791733868,0.09645271149710985,0.5832144815814446,True,True,0.23351552374454315,candidata,"IV confirmado, monotona y estable"
+monthly_income_mxn,6.0,0.07687615871039866,0.0658925296524968,0.5678916947042801,True,True,0.10545669011897812,candidata,"IV confirmado, monotona y estable"
+product,2.0,0.05803028456816263,0.06046983924225406,0.5598883425148815,,,0.38465681296610815,candidata,"IV confirmado, monotona y estable"
+pti_capital,4.0,0.0355388897792333,0.036506787617104935,0.5420898497676884,True,True,0.5127191492849302,rechazada,"Redundante con monthly_income_mxn: comparte el bin 'no documentado'; sin el, IV = 0.0124"
+lti,3.0,0.031852765178253056,0.03134971182893284,0.5320025480336698,True,True,0.4471361764895206,rechazada,"Redundante con monthly_income_mxn: comparte el bin 'no documentado'; sin el, IV = 0.0087"
+age,6.0,0.028914673748692044,0.02497804795755504,0.5375880411875623,True,True,0.3673112237861971,candidata,"IV confirmado, monotona y estable"
+channel,3.0,0.026458835728172543,0.011299643132284152,0.5250134025954819,,,0.5541593819782573,rechazada,IV no se confirma en holdout (0.0113)
+employment_type,3.0,0.02158627298434078,0.027477094275323796,0.5401620327577921,,,0.4785575421512492,candidata,"IV confirmado, monotona y estable"
+num_prior_loans,5.0,0.014984382068124443,0.012072641985809873,0.5322237678855326,True,True,0.28874422896313284,rechazada,IV train 0.0150 < 0.02 (sin senal)
+loan_amount_mxn,3.0,0.01239476361179848,0.011382648744475157,0.5192343420712094,True,True,1.0628082306800308,rechazada,IV train 0.0124 < 0.02 (sin senal)
+term_months,3.0,0.012089703199260816,0.007173709821624578,0.5132188874921433,True,True,0.7773511661546341,rechazada,IV train 0.0121 < 0.02 (sin senal)
+max_dpd_prior_12m,3.0,0.009723927079830313,0.015293183253717483,0.5455201439469566,True,True,0.422544347746573,rechazada,IV train 0.0097 < 0.02 (sin senal)
+region,2.0,0.003324383172683389,0.004169885461560119,0.5116636472313627,,,0.827578993698946,rechazada,IV train 0.0033 < 0.02 (sin senal)
+employment_years,1.0,0.0,0.0,0.5,True,True,,rechazada,IV train 0.0000 < 0.02 (sin senal)
+internal_grade,,,,,,,,excluida,Prohibida por politica: salida del modelo vigente (circular).
+annual_rate,,,,,,,,excluida,Prohibida por politica: pricing derivado del grade.
+monthly_payment_mxn,,,,,,,,excluida,Leakage: anualidad calculada con annual_rate.
+thin_file,,,,,,,,excluida,Redundante: es la misma informacion que el bin 'thin file' de bureau_score.
+months_to_default,,,,,,,,excluida,Outcome: solo existe despues del default.
+ead_at_default_mxn,,,,,,,,excluida,Outcome: solo existe despues del default.
+lgd_realized,,,,,,,,excluida,Outcome: solo existe despues del default.
