@@ -1,8 +1,8 @@
 {
  "meta": {
-  "modelo": "Scorecard de originacion SolCredit - champion del Proyecto 1",
-  "notebook": "D2_Scorecard_SolCredit_V5 - Entregable",
-  "exportado": "2026-11-08",
+  "modelo": "Scorecard de originacion SolCredit - champion del Proyecto 1 (regla de decision corregida)",
+  "notebook": "P1 - D2 Scorecard SolCredit V6 - Corregido",
+  "exportado": "2026-11-22",
   "archivo_datos": "solcredit_train_2019Q1_2023Q4.csv",
   "md5_datos": "9b1e72ec775229483f4a03e184cecd24",
   "versiones": {
@@ -596,10 +596,32 @@
   "age"
  ],
  "decision": {
+  "cutoff_recomendado": 550,
+  "cutoff_alternativo": 545,
+  "cutoff_70": 560,
+  "cutoff_anio_normal": 535,
+  "cortes_grado": [
+   530,
+   550,
+   570,
+   590,
+   610,
+   630
+  ],
+  "grados": [
+   "R",
+   "F",
+   "E",
+   "D",
+   "C",
+   "B",
+   "A"
+  ]
+ },
+ "decision_p1": {
   "cutoff_recomendado": 530,
   "cutoff_alternativo": 515,
   "cutoff_70": 560,
-  "cutoff_anio_normal": 510,
   "cortes_grado": [
    530,
    550,
@@ -622,6 +644,11 @@
   "horizonte_meses": 12,
   "costo_fondeo": 0.1,
   "lgd_producto": {
+   "auto": 0.43807792207792207,
+   "payroll": 0.5725478260869565,
+   "personal": 0.6834289585753001
+  },
+  "lgd_producto_p1": {
    "auto": 0.42978237410071946,
    "payroll": 0.5454467592592592,
    "personal": 0.6851265957446808
@@ -632,6 +659,39 @@
    "personal": 0.7463794885207369
   },
   "mult_estres_pandemia": 1.4802967701808167,
+  "eficiencia": 0.505,
+  "margen_financiero_por_credito": 17562.070493443643,
+  "opex_por_credito": 8900.0,
+  "hurdle": 0.15,
+  "rho": 0.15,
+  "k_d1_por_segmento": {
+   "A": {
+    "auto": 0.0461,
+    "payroll": 0.0508,
+    "personal": 0.0774
+   },
+   "B": {
+    "auto": 0.0825,
+    "payroll": 0.0557,
+    "personal": 0.1351
+   },
+   "C": {
+    "auto": 0.0906,
+    "payroll": 0.1255,
+    "personal": 0.1644
+   },
+   "D": {
+    "auto": 0.1193,
+    "payroll": 0.1612,
+    "personal": 0.2347
+   },
+   "E": {
+    "auto": 0.1794,
+    "payroll": 0.2355,
+    "personal": 0.3115
+   }
+  },
+  "costo_capital": "hurdle x K(D1, grado vigente x producto) x saldo promedio de 12 meses",
   "severidad": [
    {
     "product": "auto",
@@ -659,6 +719,29 @@
     "lgd_oot": 0.6788890469416785,
     "factor_ead_oot": 0.7529841848668106,
     "perdida_pct_monto": 0.5113644381038686
+   }
+  ],
+  "lgd_d1": [
+   {
+    "product": "auto",
+    "lgd_promedio": 0.4255026385224274,
+    "lgd_pandemia": 0.43807792207792207,
+    "lgd_d1": 0.43807792207792207,
+    "lgd_p1": 0.42978237410071946
+   },
+   {
+    "product": "payroll",
+    "lgd_promedio": 0.550309090909091,
+    "lgd_pandemia": 0.5725478260869565,
+    "lgd_d1": 0.5725478260869565,
+    "lgd_p1": 0.5454467592592592
+   },
+   {
+    "product": "personal",
+    "lgd_promedio": 0.6834289585753001,
+    "lgd_pandemia": 0.6817269155206287,
+    "lgd_d1": 0.6834289585753001,
+    "lgd_p1": 0.6851265957446808
    }
   ],
   "lgd_pandemia": [
@@ -728,10 +811,6 @@
     "multiplicador": 3.6864321608040203,
     "suma_pp": 1.7089263109440331
    }
-  ],
-  "omitido": [
-   "costos operativos (originacion, servicio, cobranza)",
-   "costo de capital"
   ]
  },
  "referencias": {
@@ -837,38 +916,62 @@
    {
     "cutoff_nombre": "recomendado",
     "muestra": "holdout",
-    "cutoff": 530,
-    "tasa_aprobacion": 0.9232873453853473,
-    "bad_rate_aprobados": 0.0811541929666366,
-    "utilidad_por_1000_solicitudes": 13548773.70465461,
-    "utilidad_estres_por_1000_solicitudes": 11459803.261407584
+    "cutoff": 550,
+    "tasa_aprobacion": 0.7875832540437678,
+    "bad_rate_aprobados": 0.05964965267290849,
+    "utilidad_por_1000_solicitudes": 3588382.412739993,
+    "utilidad_estres_por_1000_solicitudes": 2330080.759773247,
+    "capital_por_1000_solicitudes": 8411957.934145236
    },
    {
     "cutoff_nombre": "recomendado",
     "muestra": "oot",
-    "cutoff": 530,
-    "tasa_aprobacion": 0.8953191489361703,
-    "bad_rate_aprobados": 0.08733365019011406,
-    "utilidad_por_1000_solicitudes": 14306319.454373367,
-    "utilidad_estres_por_1000_solicitudes": 11231839.636204557
+    "cutoff": 550,
+    "tasa_aprobacion": 0.7172340425531915,
+    "bad_rate_aprobados": 0.0617027588252744,
+    "utilidad_por_1000_solicitudes": 3961563.5119599816,
+    "utilidad_estres_por_1000_solicitudes": 2432706.2277413295,
+    "capital_por_1000_solicitudes": 8309380.4029375715
    },
    {
     "cutoff_nombre": "alternativa",
     "muestra": "holdout",
-    "cutoff": 515,
-    "tasa_aprobacion": 0.9785918173168411,
-    "bad_rate_aprobados": 0.095770539620807,
-    "utilidad_por_1000_solicitudes": 13962568.717617895,
-    "utilidad_estres_por_1000_solicitudes": 11249289.553505074
+    "cutoff": 545,
+    "tasa_aprobacion": 0.8271883920076119,
+    "bad_rate_aprobados": 0.06556434219985621,
+    "utilidad_por_1000_solicitudes": 3663619.287430346,
+    "utilidad_estres_por_1000_solicitudes": 2261140.8275629315,
+    "capital_por_1000_solicitudes": 8953709.308673874
    },
    {
     "cutoff_nombre": "alternativa",
     "muestra": "oot",
-    "cutoff": 515,
-    "tasa_aprobacion": 0.9744680851063829,
-    "bad_rate_aprobados": 0.1064410480349345,
-    "utilidad_por_1000_solicitudes": 14859324.572571663,
-    "utilidad_estres_por_1000_solicitudes": 10978263.534645377
+    "cutoff": 545,
+    "tasa_aprobacion": 0.7637234042553191,
+    "bad_rate_aprobados": 0.0670009750661652,
+    "utilidad_por_1000_solicitudes": 4215415.928387751,
+    "utilidad_estres_por_1000_solicitudes": 2389215.1764359586,
+    "capital_por_1000_solicitudes": 9059199.42419435
+   },
+   {
+    "cutoff_nombre": "P1 entregado",
+    "muestra": "holdout",
+    "cutoff": 530,
+    "tasa_aprobacion": 0.9232873453853473,
+    "bad_rate_aprobados": 0.0811541929666366,
+    "utilidad_por_1000_solicitudes": 3756668.7677178313,
+    "utilidad_estres_por_1000_solicitudes": 1653844.1443915775,
+    "capital_por_1000_solicitudes": 10327585.712260269
+   },
+   {
+    "cutoff_nombre": "P1 entregado",
+    "muestra": "oot",
+    "cutoff": 530,
+    "tasa_aprobacion": 0.8953191489361703,
+    "bad_rate_aprobados": 0.08733365019011406,
+    "utilidad_por_1000_solicitudes": 4643042.81120313,
+    "utilidad_estres_por_1000_solicitudes": 1548022.6362786025,
+    "capital_por_1000_solicitudes": 11094150.002998572
    },
    {
     "cutoff_nombre": "referencia 70%",
@@ -876,8 +979,9 @@
     "cutoff": 560,
     "tasa_aprobacion": 0.6999286393910561,
     "bad_rate_aprobados": 0.05046728971962617,
-    "utilidad_por_1000_solicitudes": 10382758.716880761,
-    "utilidad_estres_por_1000_solicitudes": 9555257.22564637
+    "utilidad_por_1000_solicitudes": 3063788.781604446,
+    "utilidad_estres_por_1000_solicitudes": 2228299.3713581334,
+    "capital_por_1000_solicitudes": 7180993.230340478
    },
    {
     "cutoff_nombre": "referencia 70%",
@@ -885,13 +989,114 @@
     "cutoff": 560,
     "tasa_aprobacion": 0.6152127659574468,
     "bad_rate_aprobados": 0.049974061905585336,
-    "utilidad_por_1000_solicitudes": 9752494.542752355,
-    "utilidad_estres_por_1000_solicitudes": 8771278.943787687
+    "utilidad_por_1000_solicitudes": 3247332.2142264307,
+    "utilidad_estres_por_1000_solicitudes": 2258836.8763122316,
+    "capital_por_1000_solicitudes": 6767935.6831338415
    }
-  ]
+  ],
+  "pasos_correccion": [
+   {
+    "version": "1 · P1: intereses − fondeo − pérdida",
+    "cutoff_optimo": 530,
+    "aprobacion_holdout": 0.9232873453853473,
+    "aprobacion_oot": 0.8953191489361703,
+    "bad_rate_aprobados_oot": 0.08733365019011406,
+    "pd_marginal": 0.2738487758672834
+   },
+   {
+    "version": "2 · + LGD downturn del D1",
+    "cutoff_optimo": 530,
+    "aprobacion_holdout": 0.9232873453853473,
+    "aprobacion_oot": 0.8953191489361703,
+    "bad_rate_aprobados_oot": 0.08733365019011406,
+    "pd_marginal": 0.2738487758672834
+   },
+   {
+    "version": "3 · + opex",
+    "cutoff_optimo": 545,
+    "aprobacion_holdout": 0.8271883920076119,
+    "aprobacion_oot": 0.7637234042553191,
+    "bad_rate_aprobados_oot": 0.0670009750661652,
+    "pd_marginal": 0.18316606152553383
+   },
+   {
+    "version": "4 · + costo de capital (completa)",
+    "cutoff_optimo": 550,
+    "aprobacion_holdout": 0.7875832540437678,
+    "aprobacion_oot": 0.7172340425531915,
+    "bad_rate_aprobados_oot": 0.0617027588252744,
+    "pd_marginal": 0.15864703627277812
+   }
+  ],
+  "tabla_pesos_estres_oot2023_mxn_millones": {
+   "1 · P1: intereses − fondeo − pérdida": {
+    "515": 10.978263534645377,
+    "530": 11.231839636204558,
+    "545": 10.581088758432383,
+    "550": 10.09318362130583,
+    "560": 8.771278943787687
+   },
+   "2 · + LGD downturn del D1": {
+    "515": 10.92183633569833,
+    "530": 11.180485562260303,
+    "545": 10.54523338793745,
+    "550": 10.062496266905368,
+    "560": 8.749420845803582
+   },
+   "3 · + opex": {
+    "515": 2.2490703782515227,
+    "530": 3.212145136728388,
+    "545": 3.748095090065112,
+    "550": 3.679113288181966,
+    "560": 3.274027228782308
+   },
+   "4 · + costo de capital (completa)": {
+    "515": 0.4229743976758035,
+    "530": 1.5480226362786025,
+    "545": 2.3892151764359584,
+    "550": 2.4327062277413294,
+    "560": 2.2588368763122317
+   }
+  },
+  "tabla_pesos_real_oot2023_mxn_millones": {
+   "1 · P1: intereses − fondeo − pérdida": {
+    "515": 14.859324572571662,
+    "530": 14.30631945437337,
+    "545": 12.393586410344957,
+    "550": 11.610653035268793,
+    "560": 9.752494542752355
+   },
+   "2 · + LGD downturn del D1": {
+    "515": 14.825542896167605,
+    "530": 14.27550573718483,
+    "545": 12.371434139889244,
+    "550": 11.59135355112402,
+    "560": 9.737916183717784
+   },
+   "3 · + opex": {
+    "515": 6.152776938720796,
+    "530": 6.3071653116529145,
+    "545": 5.5742958420169035,
+    "550": 5.207970572400617,
+    "560": 4.262522566696507
+   },
+   "4 · + costo de capital (completa)": {
+    "515": 4.326680958145078,
+    "530": 4.64304281120313,
+    "545": 4.215415928387751,
+    "550": 3.9615635119599815,
+    "560": 3.247332214226431
+   }
+  }
  },
- "pendientes_p2": [
-  "El holdout se uso como filtro de seleccion (2.5 y 2.8): sus metricas son optimistas; la prueba limpia del champion es el OOT 2024Q1-2025Q2, evaluado una sola vez.",
-  "La economia del cutoff omite opex y capital: recalcular la curva con opex por credito y costo de capital = K (Vasicek, Parte A) x EAD x hurdle."
+ "correcciones": [
+  {
+   "observacion": "El holdout se uso como filtro de seleccion (2.5 y 2.8): sus metricas son optimistas.",
+   "estado": "Documentado en este notebook. El modelo no se reestima; la prueba limpia pendiente es la evaluacion unica en el OOT 2024Q1-2025Q2 (Proyecto 2, Parte B)."
+  },
+  {
+   "observacion": "La economia del cutoff omitia opex y capital.",
+   "estado": "Corregido en §5: LGD downturn del D1, opex 8,900 MXN por credito y costo de capital al 15% sobre el K del D1. Cutoff 530 -> 550."
+  }
  ]
 }
