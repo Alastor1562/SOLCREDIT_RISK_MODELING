@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "modelo": "Challenger del Proyecto 2: XGBoost monotónico con calibración de Platt",
+  "notebook": "P2 - D2 Notebook v2 (§4)",
+  "congelado": "2026-11-29",
+  "datos": "solcredit_train_2019Q1_2023Q4.csv",
+  "md5_datos_lf": "f9b1fb02d42de1adec8fe74f8d0d797a",
+  "creditos": 37424,
+  "semilla": 42,
+  "versiones": {
+   "python": "3.13.9",
+   "xgboost": "3.0.5",
+   "scikit-learn": "1.6.1",
+   "pandas": "2.2.3",
+   "numpy": "1.26.4"
+  }
+ },
+ "politica": {
+  "target": "default_12m",
+  "prohibidas": [
+   "annual_rate",
+   "channel",
+   "default_12m",
+   "ead_at_default_mxn",
+   "internal_grade",
+   "lgd_realized",
+   "monthly_payment_mxn",
+   "months_to_default",
+   "thin_file"
+  ]
+ },
+ "variables": [
+  "bureau_score",
+  "utilization_ratio",
+  "debt_to_income",
+  "monthly_income_mxn",
+  "product",
+  "age",
+  "employment_type"
+ ],
+ "niveles": {
+  "product": [
+   "auto",
+   "payroll",
+   "personal"
+  ],
+  "employment_type": [
+   "employed",
+   "informal",
+   "self_employed"
+  ]
+ },
+ "columnas": [
+  "bureau_score",
+  "utilization_ratio",
+  "debt_to_income",
+  "monthly_income_mxn",
+  "product=auto",
+  "product=payroll",
+  "product=personal",
+  "age",
+  "employment_type=employed",
+  "employment_type=informal",
+  "employment_type=self_employed"
+ ],
+ "restricciones": {
+  "bureau_score": -1,
+  "utilization_ratio": 1,
+  "debt_to_income": 1,
+  "monthly_income_mxn": -1,
+  "product=auto": 0,
+  "product=payroll": 0,
+  "product=personal": 0,
+  "age": -1,
+  "employment_type=employed": 0,
+  "employment_type=informal": 0,
+  "employment_type=self_employed": 0
+ },
+ "hiperparametros": {
+  "max_depth": 2,
+  "learning_rate": 0.1,
+  "min_child_weight": 50,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "tree_method": "hist",
+  "objective": "binary:logistic",
+  "eval_metric": "logloss",
+  "random_state": 42,
+  "n_jobs": 4,
+  "n_estimators": 100
+ },
+ "cv": {
+  "tipo": "ventana creciente por año, 2019-2023",
+  "auc_por_fold": {
+   "2020": 0.7656400908463925,
+   "2021": 0.7860056694749112,
+   "2022": 0.7791036706483692,
+   "2023": 0.7767367515925555
+  },
+  "auc_promedio": 0.7768715456405572,
+  "rejilla": {
+   "max_depth": [
+    2,
+    3,
+    4
+   ],
+   "learning_rate": [
+    0.03,
+    0.1
+   ],
+   "min_child_weight": [
+    1,
+    50
+   ],
+   "n_estimators": [
+    100,
+    200,
+    300,
+    400,
+    600
+   ]
+  },
+  "criterio": "mayor AUC promedio; entre las que quedan a menos de 0.001, la más simple"
+ },
+ "calibrador": {
+  "tipo": "platt",
+  "pendiente": 0.9784331316445084,
+  "intercepto": -0.09964602856036567,
+  "ajustado_con": "30424 predicciones fuera de muestra de la CV (2020-2023)"
+ },
+ "cutoff": {
+  "pd_maxima": 0.14075611229220208,
+  "regla": "se aprueba si la PD calibrada <= pd_maxima",
+  "aprobacion_objetivo": 0.7668608379649423,
+  "origen": "misma aprobación que el champion con 550 en desarrollo",
+  "aprobacion_solicitudes_2025H2": 0.6691489361702128
+ },
+ "archivo_modelo": "modelo_xgb.json",
+ "md5_modelo": "f3679e3cfcca833d8ef944e0d5577cd5"
+}
