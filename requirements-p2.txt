@@ -1,0 +1,13 @@
+# Entorno con que se ejecutó "P2 - D2 Notebook v3.ipynb" (Rol 3)
+# Python 3.12.10 · kernel de Jupyter "solcredit-p2"
+# Instalar en un entorno virtual:  python -m pip install -r requirements-p2.txt
+pandas==2.2.3
+numpy==1.26.4
+xgboost==3.0.5
+shap==0.49.1
+scikit-learn==1.9.1
+scipy==1.17.1
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+ipykernel==7.4.0

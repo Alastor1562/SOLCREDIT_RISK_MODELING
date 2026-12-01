@@ -1,0 +1,19 @@
+perfil,loan_id,modelo,orden,variable,medida,también_en_el_otro_modelo,edad_omitida,frase,variante,específica,verdadera,entendible,sin_protegidas
+thin file,153851,challenger,1,bureau_score,SHAP +0.837,sí,,No encontramos historial crediticio suficiente a su nombre en el buró de crédito para conocer cómo ha pagado otros créditos.,faltante,sí,sí,sí,sí
+thin file,153851,challenger,2,product,SHAP +0.197,sí,,El tipo de crédito que solicitó (préstamo personal) influyó negativamente en la evaluación.,neutra,sí,sí,sí,sí
+thin file,153851,challenger,3,debt_to_income,SHAP +0.078,sí,,La parte de su ingreso mensual que destina a pagar deudas (40%) influyó negativamente en la evaluación.,neutra,sí,sí,sí,sí
+thin file,153851,champion,1,bureau_score,80 puntos perdidos,sí,champ.razones() ya la excluye,No encontramos historial crediticio suficiente a su nombre en el buró de crédito para conocer cómo ha pagado otros créditos.,faltante,sí,sí,sí,sí
+thin file,153851,champion,2,debt_to_income,16 puntos perdidos,sí,champ.razones() ya la excluye,La parte de su ingreso mensual que destina a pagar deudas (40%) influyó negativamente en la evaluación.,neutra,sí,sí,sí,sí
+thin file,153851,champion,3,product,15 puntos perdidos,sí,champ.razones() ya la excluye,El tipo de crédito que solicitó (préstamo personal) influyó negativamente en la evaluación.,neutra,sí,sí,sí,sí
+ingreso no documentado,154761,challenger,1,bureau_score,SHAP +1.318,sí,,Su puntaje en el buró de crédito (521) es bajo frente al de los solicitantes con mejor historial de pago.,calificativo,sí,sí,sí,sí
+ingreso no documentado,154761,challenger,2,monthly_income_mxn,SHAP +0.394,sí,,No pudimos verificar su ingreso mensual con un comprobante.,faltante,sí,sí,sí,sí
+ingreso no documentado,154761,challenger,3,employment_type,SHAP +0.060,no,,El tipo de empleo que declaró (por cuenta propia) influyó negativamente en la evaluación.,neutra,sí,sí,sí,sí
+ingreso no documentado,154761,champion,1,bureau_score,89 puntos perdidos,sí,champ.razones() ya la excluye,Su puntaje en el buró de crédito (521) es bajo frente al de los solicitantes con mejor historial de pago.,calificativo,sí,sí,sí,sí
+ingreso no documentado,154761,champion,2,monthly_income_mxn,21 puntos perdidos,sí,champ.razones() ya la excluye,No pudimos verificar su ingreso mensual con un comprobante.,faltante,sí,sí,sí,sí
+ingreso no documentado,154761,champion,3,utilization_ratio,10 puntos perdidos,no,champ.razones() ya la excluye,El uso de sus líneas de crédito (49% de sus límites) influyó negativamente en la evaluación.,neutra,sí,sí,sí,sí
+alta utilización,154224,challenger,1,bureau_score,SHAP +0.870,sí,,Su puntaje en el buró de crédito (553) es bajo frente al de los solicitantes con mejor historial de pago.,calificativo,sí,sí,sí,sí
+alta utilización,154224,challenger,2,utilization_ratio,SHAP +0.441,sí,,Usa una parte alta del crédito que tiene disponible: sus saldos son el 92% de sus límites.,calificativo,sí,sí,sí,sí
+alta utilización,154224,challenger,3,monthly_income_mxn,SHAP +0.351,sí,,"Su ingreso mensual (4,500 pesos) es bajo frente al de los solicitantes con menor riesgo.",calificativo,sí,sí,sí,sí
+alta utilización,154224,champion,1,bureau_score,89 puntos perdidos,sí,champ.razones() ya la excluye,Su puntaje en el buró de crédito (553) es bajo frente al de los solicitantes con mejor historial de pago.,calificativo,sí,sí,sí,sí
+alta utilización,154224,champion,2,utilization_ratio,22 puntos perdidos,sí,champ.razones() ya la excluye,Usa una parte alta del crédito que tiene disponible: sus saldos son el 92% de sus límites.,calificativo,sí,sí,sí,sí
+alta utilización,154224,champion,3,monthly_income_mxn,21 puntos perdidos,sí,champ.razones() ya la excluye,"Su ingreso mensual (4,500 pesos) es bajo frente al de los solicitantes con menor riesgo.",calificativo,sí,sí,sí,sí
